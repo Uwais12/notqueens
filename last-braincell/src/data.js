@@ -21,7 +21,7 @@ export const ENEMIES = {
 };
 export const BOSSES = {
   b_ippo:  { name: 'Ippo Centrifuga', tag: 'Spin cycle: eternal', hp: 900, spd: .36, dmg: 40, r: 1.15, s: 1.55, moves: ['barrage', 'summon:budino'] },
-  b_papera:{ name: 'Papera Betoniera', tag: 'Quacks in wet cement', hp: 1000, spd: .4, dmg: 45, r: 1.15, s: 1.5, moves: ['charge', 'barrage'] },
+  b_papera:{ name: 'Papera Betoniera', tag: 'Quacks in wet cement', hp: 860, spd: .4, dmg: 45, r: 1.15, s: 1.5, moves: ['charge', 'barrage'] },
   b_cozza: { name: 'Re Cozza Karaoke', tag: 'Knows one song. Badly.', hp: 1050, spd: .34, dmg: 45, r: 1.1, s: 1.45, moves: ['shell', 'rings', 'summon:granchio'] },
   b_cactus:{ name: 'Barone Zuccone', tag: 'Old gourd, old money', hp: 1150, spd: .36, dmg: 50, r: 1.1, s: 1.55, moves: ['summon:piccione', 'charge', 'rings'] },
   b_algo:  { name: "L'Algoritmo Supremo", tag: 'It knows what you like', hp: 1400, spd: .3, dmg: 60, r: 1.2, s: 1.65, moves: ['rings', 'summon:fungo', 'shell', 'barrage'] },
@@ -33,6 +33,13 @@ export const WORLDS = [
   { name: 'Hot Take Caldera', sub: 'Everyone is wrong here', boss: 'b_cactus', prop: ['s_lava', 's_rock', 's_lava'], sky: '#ff9668', fog: '#ffb38a', g1: '#7a4560', g2: '#6d3b55', path: '#c97f5f', path2: '#b86f52', sun: '#ffd9a8', foes: ['cetriolo', 'granchio', 'riccio', 'fungo', 'valigia', 'budino'], bpm: 132, scale: [0, 1, 4, 5, 7, 8], root: 52 },
   { name: 'The Endless Feed', sub: 'There is no bottom', boss: 'b_algo', prop: ['s_disco', 's_phone', 's_phone'], sky: '#3c1d7a', fog: '#5a2ea6', g1: '#4a2a94', g2: '#412386', path: '#7d55e0', path2: '#6f48d2', sun: '#ffd7ff', foes: ['pollicione', 'piccione', 'granchio', 'riccio', 'pecora', 'fungo', 'valigia', 'budino', 'cetriolo'], bpm: 138, scale: [0, 3, 5, 7, 10], root: 50 },
 ];
+WORLDS.push(
+  { name: 'Lost Sock Lagoon', sub: 'Cycle three of nine', boss: 'b_tricheco', prop: ['s_lavatrice', 's_corallo', 's_rock'], sky: '#66d9d0', fog: '#a2ece3', g1: '#38b6a8', g2: '#2fa799', path: '#e9e2ff', path2: '#d9cff8', sun: '#f4ffee', foes: ['calzino', 'rana', 'pesce', 'cetriolo', 'pecora', 'granchio'], haz: 'wind', bpm: 108, scale: [0, 2, 5, 7, 9], root: 58 },
+  { name: 'Midnight Snack', sub: 'The fridge light is on', boss: 'b_regina', prop: ['s_candela', 's_forchetta', 's_candela'], sky: '#2a2560', fog: '#4a3f8f', g1: '#5a4a9c', g2: '#51428f', path: '#e6b877', path2: '#d8a662', sun: '#ffd9a0', foes: ['formica', 'procione', 'budino', 'gallina', 'piccione', 'fungo'], bpm: 116, scale: [0, 2, 3, 5, 7, 10], root: 53 },
+  { name: 'Rush Hour', sub: 'Everyone is late', boss: 'b_toro', prop: ['s_cono', 's_rock', 's_cono'], sky: '#ffd36b', fog: '#ffe4a0', g1: '#b5cf5a', g2: '#a7c24d', path: '#8b8fa8', path2: '#7e829c', sun: '#fff0c8', foes: ['formica', 'cetriolo', 'struzzo', 'bruco', 'riccio', 'procione'], haz: 'meteor', bpm: 142, scale: [0, 2, 4, 7, 9, 10], root: 57 },
+  { name: 'High Tea, Low Tide', sub: 'Pinkies out', boss: 'b_balena', prop: ['s_corallo', 's_candela', 's_corallo'], sky: '#7aa8ff', fog: '#a9c8ff', g1: '#4d7fe0', g2: '#4474d4', path: '#ffe3ec', path2: '#ffd2e0', sun: '#fff6ff', foes: ['rubinetto', 'pesce', 'gallina', 'rana', 'valigia', 'calzino', 'pecora'], haz: 'wind', bpm: 126, scale: [0, 2, 4, 6, 7, 9, 11], root: 55 },
+  { name: 'Donut Horizon', sub: 'Nothing escapes dessert', boss: 'b_ciambella', prop: ['s_pianeta', 's_forchetta', 's_pianeta'], sky: '#1a0f45', fog: '#38207a', g1: '#2c1c66', g2: '#261859', path: '#c94fb0', path2: '#b944a1', sun: '#ffd0f4', foes: ['calzino', 'struzzo', 'bruco', 'rubinetto', 'gallina', 'formica', 'procione', 'fungo', 'pesce'], haz: 'meteor', bpm: 146, scale: [0, 1, 5, 7, 8], root: 49 },
+);
 export const PER_WORLD = 20, STAGES = WORLDS.length * PER_WORLD; // each stage also has a Nightmare version
 
 // In-run upgrades. eff values are added per level.
@@ -98,7 +105,7 @@ export const TALENTS = {
 };
 export const MODES = {
   doom: { name: 'Doomscroll', d: 'Endless waves. How far down does it go?', icon: 's_phone', unlock: 5 },
-  rush: { name: 'Boss Rush', d: 'All five bosses back to back.', icon: 'b_algo', unlock: 20 },
+  rush: { name: 'Boss Rush', d: 'Every boss you have met, back to back.', icon: 'b_algo', unlock: 20 },
   heist: { name: 'Coin Heist', d: 'Ninety seconds. Everything drops coins. 3 tries a day.', icon: 'coin', unlock: 8 },
   daily: { name: 'Daily Remix', d: 'One stage, two strange rules, new every day.', icon: 'g_cuffie', unlock: 10 },
 };
@@ -112,7 +119,87 @@ export const FEATS = [['kill', [100, 1000, 5000, 20000, 100000], 'Enemies popped
 export const DAILY = [['coins', 300], ['gems', 20], ['coins', 600], ['shards', 5], ['gems', 40], ['coins', 1500], ['gems', 100]];
 export const CHESTS = { small: { name: 'Lunchbox', gems: 30, n: 1, odds: [.6, .3, .09, .01, 0] }, big: { name: 'Mystery Fridge', gems: 250, n: 10, odds: [.42, .36, .17, .05, 0], floor: 2 } };
 
+Object.assign(HEROES, {
+  cannolo:  { name: 'Cannolo Capitano', role: 'Big cream cannon', shot: 'p_cream', dmg: 24, rate: .85, spd: 12, splash: 1.7, knock: .2, ult: 'Dessert Course', ultD: 'A barrage of cream shells flattens the whole feed.', bio: 'Retired from a navy that does not exist. Still salutes.', cost: 70 },
+  medusa:   { name: 'Medusa Lavalampa', role: 'Healing ricochets', shot: 'p_blob', dmg: 10, rate: 1.4, spd: 13, bounce: 2, leech: .003, ult: 'Mood Lighting', ultD: 'Mends a third of the wall and stuns everything briefly.', bio: 'Extremely relaxed. Technically hot to the touch.', cost: 80 },
+  bradipo:  { name: 'Bradipo Turbo', role: 'Rapid fire', shot: 'p_can', dmg: 5.2, rate: 4.2, spd: 20, ult: 'Fourth Soda', ultD: 'Sprays a storm of cans in every direction.', bio: 'Slow by nature, fast by beverage.', cost: 90 },
+  forbicina:{ name: 'Fenicottera Forbicina', role: 'Criticals and finishers', shot: 'p_scissor', dmg: 13, rate: 1.6, spd: 18, crit: .2, exec: .08, ult: 'Final Cut', ultD: 'Snips every enemy; the weak ones are simply gone.', bio: 'Will fix your fringe. Will not ask first.', cost: 100 },
+  talpa:    { name: 'Talpa Trapana', role: 'Drills through everything', shot: 'p_drill', dmg: 14, rate: 1.2, spd: 15, pierce: 5, ult: 'Roadworks', ultD: 'Giant drills grind up every lane.', bio: 'Has been resurfacing the same street for eleven years.', cost: 120 },
+  gallo:    { name: 'Gallo Giradischi', role: 'Bouncing records', shot: 'p_vinyl', dmg: 11, rate: 1.35, spd: 15, bounce: 3, pierce: 1, ult: 'Drop the Beat', ultD: 'Three bass drops push and crush the crowd.', bio: 'Only plays sunrise sets.', cost: 140 },
+});
+Object.assign(ENEMIES, {
+  calzino:   { name: 'Calzino Fantasma', hp: 34, spd: 1.05, dmg: 8, r: .42, s: .95, xp: 2, phase: 1, note: 'Fades in and out. Hits barely land while it is see-through.' },
+  bruco:     { name: 'Bruco Termosifone', hp: 90, spd: .6, dmg: 15, r: .6, s: 1, xp: 3, guard: 7, note: 'Cast iron. The first seven hits just go clang.' },
+  rana:      { name: 'Rana Sturalavandini', hp: 38, spd: .85, dmg: 9, r: .48, s: .95, xp: 2, hop: 1, note: 'Sits still, then leaps. Never when you expect it.' },
+  pesce:     { name: 'Pesce Palloncino', hp: 24, spd: .95, dmg: 13, r: .48, s: .9, xp: 2, fly: .7, bomb: 1, note: 'Bursts. Pop it next to its friends.' },
+  gallina:   { name: 'Gallina Matrioska', hp: 48, spd: .8, dmg: 9, r: .48, s: 1.1, xp: 2, nest: 3, note: 'Inside the hen is a hen. Inside that hen, a hen.' },
+  rubinetto: { name: 'Cavalluccio Rubinetto', hp: 40, spd: .9, dmg: 8, r: .42, s: 1, xp: 3, shoot: 2.4, twin: 1, note: 'Drips two shots at a time. Turn it off.' },
+  formica:   { name: 'Formica Carrello', hp: 17, spd: 1.65, dmg: 6, r: .42, s: .85, xp: 1, dash: 1, note: 'One wheel wobbles. It does not care.' },
+  struzzo:   { name: 'Struzzo Aspiratutto', hp: 66, spd: 1.0, dmg: 11, r: .5, s: 1, xp: 3, vac: 1, guard: 3, note: 'Hoovers up snacks before you can catch them.' },
+  procione:  { name: 'Procione Bidone', hp: 44, spd: 1.25, dmg: 7, r: .45, s: .95, xp: 2, thief: 1, note: 'Grabs coins at the wall and runs. Catch it for a refund.' },
+});
+Object.assign(BOSSES, {
+  b_tricheco: { name: 'Tricheco Ventilatore', tag: 'Biggest fan', hp: 1150, spd: .33, dmg: 48, r: 1.15, s: 1.55, moves: ['gust', 'barrage', 'summon:pesce'] },
+  b_regina:   { name: 'Regina Frullatrice', tag: 'Pulse, blend, reign', hp: 1150, spd: .38, dmg: 48, r: 1.0, s: 1.55, moves: ['summon:formica', 'rings', 'charge'] },
+  b_toro:     { name: 'Toro Trattore', tag: 'Does not indicate', hp: 1250, spd: .4, dmg: 55, r: 1.15, s: 1.45, moves: ['charge', 'charge', 'barrage', 'summon:cetriolo'] },
+  b_balena:   { name: 'Balena Teiera', tag: 'Four o\'clock, sharp', hp: 1300, spd: .32, dmg: 52, r: 1.2, s: 1.55, moves: ['rings', 'mend', 'gust', 'summon:rubinetto'] },
+  b_ciambella:{ name: 'Ciambella Buco Nero', tag: 'The hole is looking at you', hp: 1500, spd: .28, dmg: 60, r: 1.2, s: 1.6, moves: ['pull', 'rings', 'summon:calzino', 'shell', 'barrage'] },
+});
+Object.assign(SKILLS, {
+  bounce: { name: 'Rubber Personality', icon: 'i_molla', max: 3, eff: { bounce: 1 }, d: 'Shots bounce to 1 more enemy' },
+  exec:   { name: 'Seen Enough', icon: 'i_occhio', max: 3, eff: { exec: .05 }, d: 'Instantly finish enemies below 5% more health' },
+  leech:  { name: 'Emotional Eating', icon: 'i_ciuccio', max: 4, eff: { leech: .0025 }, d: 'Each pop repairs a sliver of wall' },
+  fury:   { name: 'Deadline', icon: 'i_clessidra', max: 4, eff: { fury: .3 }, d: 'Up to +30% damage as the wall gets low' },
+  mine:   { name: 'Upturned Plug', icon: 'p_plug', max: 5, weapon: 1, d: 'Leaves plugs on the path. Everyone steps on them' },
+  beam:   { name: 'Overhead Projector', icon: 'i_proiettore', max: 5, weapon: 1, d: 'A beam burns the lane in front of you' },
+  goose:  { name: 'Honk Squad', icon: 'p_goose', max: 5, weapon: 1, d: 'Angry geese hunt down enemies' },
+  soup:   { name: 'Soup Spill', icon: 'p_soup', max: 5, weapon: 1, d: 'Hot puddles scald and slow whoever wades in' },
+  F_mine:  { name: 'Barefoot At Night', icon: 'p_plug', max: 1, fuse: ['mine', 'crit'], d: 'Plugs come in threes and always crit' },
+  F_beam:  { name: 'Quarterly Review', icon: 'i_proiettore', max: 1, fuse: ['beam', 'dmg'], d: 'The beam is twice as wide and lasts longer' },
+  F_goose: { name: 'Untitled Flock', icon: 'p_goose', max: 1, fuse: ['goose', 'bounce'], d: 'Geese bounce between five extra enemies' },
+  F_soup:  { name: 'Bottomless Minestrone', icon: 'p_soup', max: 1, fuse: ['soup', 'leech'], d: 'Two huge puddles that also repair the wall' },
+});
+Object.assign(SLOTS, { shoes: 'Footwear', snack: 'Snack' });
+Object.assign(GEAR, {
+  g_mestolo: { name: 'Ladle of Authority', slot: 'weapon', atk: 6.5, perk: { splash: .5 }, p: 'Shots splash a little' },
+  g_cavatappi: { name: 'Corkscrew of Doubt', slot: 'weapon', atk: 5.5, perk: { bounce: 1 }, p: 'Shots bounce once' },
+  g_turbante: { name: 'Overproofed Chef Hat', slot: 'hat', hp: 25, perk: { burn: .15 }, p: 'Hits burn a little' },
+  g_pentola: { name: 'Pot, Worn Proudly', slot: 'hat', hp: 28, perk: { leech: .0015 }, p: 'Pops repair the wall' },
+  g_accappatoio: { name: 'Bathrobe of Leisure', slot: 'coat', hp: 31, perk: { regen: .004 }, p: 'Wall slowly repairs' },
+  g_scatola: { name: 'Box That Stares Back', slot: 'coat', hp: 34, perk: { fury: .3 }, p: 'Damage rises as the wall gets low' },
+  g_dadi: { name: 'Suspicious Dice', slot: 'charm', atk: 3.6, perk: { crit: .1 }, p: '+10% critical chance' },
+  g_tazza: { name: 'Mug, World\'s Okayest', slot: 'charm', atk: 3.8, perk: { rate: .1 }, p: 'Fire 10% faster' },
+  g_pantofole: { name: 'Bunny Slippers', slot: 'shoes', hp: 20, perk: { luck: .3 }, p: 'More snack drops' },
+  g_molle: { name: 'Spring Heels', slot: 'shoes', hp: 18, perk: { bounce: 1 }, p: 'Shots bounce once' },
+  g_anguria: { name: 'Melon Loafers', slot: 'shoes', hp: 23, perk: { wall: .12 }, p: '+12% wall health' },
+  g_rotelle: { name: 'Unbraked Skates', slot: 'shoes', hp: 19, perk: { rate: .12 }, p: 'Fire 12% faster' },
+  g_barretta: { name: 'Emergency Chocolate', slot: 'snack', atk: 3.4, perk: { dmg: .15 }, p: '+15% damage' },
+  g_sushi: { name: 'Petrol Station Sushi', slot: 'snack', atk: 3.8, perk: { exec: .05 }, p: 'Finish enemies below 5% health' },
+  g_cetriolini: { name: 'Jar Nobody Can Open', slot: 'snack', atk: 3, perk: { armor: .1 }, p: 'Wall takes 10% less damage' },
+  g_gelato: { name: 'Triple Scoop Regret', slot: 'snack', atk: 3.2, perk: { slow: .12 }, p: 'Hits slow by 12%' },
+});
+// Set bonuses: wear 2 or 4 matching pieces
+export const SETS = {
+  kitchen: { name: 'Kitchen Nightmare', of: ['g_padella', 'g_mestolo', 'g_frusta', 'g_turbante', 'g_pentola', 'g_barile', 'g_tazza', 'g_cetriolini'], b2: { dmg: .12 }, d2: '+12% damage', b4: { burn: .3 }, d4: 'Hits burn for 30%' },
+  couch: { name: 'Couch Goblin', of: ['g_telecomando', 'g_calzino', 'g_felpa', 'g_accappatoio', 'g_scatola', 'g_cuffie', 'g_pantofole', 'g_barretta'], b2: { wall: .15 }, d2: '+15% wall', b4: { regen: .008 }, d4: 'Strong wall repair' },
+  party: { name: 'Party Animal', of: ['g_corona', 'g_ventaglio', 'g_elmo', 'g_giacca', 'g_dadi', 'g_rotelle', 'g_gelato', 'g_anello'], b2: { rate: .1 }, d2: '10% faster fire', b4: { multi: 1 }, d4: '+1 shot' },
+  garden: { name: 'Garden Variety', of: ['g_fionda', 'g_cavatappi', 'g_fungo', 'g_guscio', 'g_papera', 'g_anguria', 'g_molle', 'g_sushi'], b2: { crit: .06 }, d2: '+6% critical chance', b4: { bounce: 2 }, d4: 'Shots bounce twice' },
+};
+for (const k in SETS) for (const g of SETS[k].of) GEAR[g].set = k;
+// Crumbs: tiny companions that follow you, fetch snacks and give one bonus that grows with level
+export const CRUMBS = {
+  c_pisello: { name: 'Pisellino', d: 'Damage', eff: { dmg: .05 }, by: .01, cost: 15 }, c_popcorn: { name: 'Pop', d: 'Fire rate', eff: { rate: .04 }, by: .007, cost: 25 }, c_bottone: { name: 'Bottoncino', d: 'Wall health', eff: { wall: .06 }, by: .012, cost: 25 }, c_oliva: { name: 'Olivetta', d: 'Critical chance', eff: { crit: .03 }, by: .004, cost: 40 },
+  c_dado: { name: 'Dadino', d: 'Snack drops', eff: { luck: .2 }, by: .03, cost: 40 }, c_ditale: { name: 'Ditalino', d: 'Damage taken', eff: { armor: .03 }, by: .004, cost: 55 }, c_fagiolo: { name: 'Fagiolo Artista', d: 'Coins', eff: { coin: .1 }, by: .02, cost: 55 }, c_stella: { name: 'Stellina', d: 'Ultimate charge', eff: { ult: .1 }, by: .02, cost: 75 },
+};
+export const CRUMB_MAX = 30, STAR_MAX = 6, starCost = s => 20 + s * 25;
+MODES.tower = { name: 'Tower of Tabs', d: 'One floor at a time, forever. A boss every tenth.', icon: 'tower', unlock: 15 };
+MUTATORS.windy = { name: 'Open Window', d: 'Gusts push you around', haz: 'wind' }; MUTATORS.hail = { name: 'Falling Crockery', d: 'Things drop from the sky', haz: 'meteor' }; MUTATORS.bouncy = { name: 'Bouncy Castle', d: 'Your shots ricochet; enemies are tougher', m: { bounce: 3 }, foe: { hp: 1.3 } };
+QUESTS.push(['tower', 2, 'Climb 2 tower floors'], ['boss', 1, 'Beat a boss']);
+FEATS[2][1].push(300, 400); FEATS.push(['tower', [5, 25, 50, 100, 200], 'Tower floors climbed'], ['fuseKinds', [3, 6, 10], 'Different fusions found']);
+TALENTS.atk.max = TALENTS.hp.max = 120; TALENTS.crumb = { name: 'Crumb Whisperer', icon: 'c_pisello', d: 'Crumb bonuses +4% per level', max: 25, eff: { crumb: .04 } };
+
 export function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+export const TUNE = { hp: .0105, dmg: .0016, hard: 1.8, hardDmg: 1.4, ...(globalThis.__tune || {}) }; // difficulty curve; the balance test can override it
 /** Builds a stage. n is 0-based. */
 export function stageDef(n, hard = false) {
   const w = Math.floor(n / PER_WORLD) % WORLDS.length, i = n % PER_WORLD, W = WORLDS[w], r = rng(n * 977 + (hard ? 5e5 : 13));
@@ -124,14 +211,19 @@ export function stageDef(n, hard = false) {
     waves.push({ groups, form: ['stream', 'line', 'vee', 'sides'][Math.floor(r() * 4)] });
   }
   if (last) waves.push({ boss: W.boss, groups: [[pool[0], 4]] }); else if (mini) waves.push({ elite: pool[pool.length - 1], groups: [[pool[0], 6]] });
-  return { id: n, world: w, idx: i, name: `${w + 1}-${i + 1}`, waves, hard, hpK: (1.1 + T * .17 + T * T * .0068) * (hard ? 1.35 : 1), dmgK: (1.15 + T * .09 + T * T * .0012) * (hard ? 1.3 : 1), last, coins: Math.round((60 + T * 16) * (hard ? 1.6 : 1)), };
+  return { id: n, world: w, idx: i, name: `${w + 1}-${i + 1}`, waves, hard, hpK: (1.1 + T * .17 + T * T * TUNE.hp) * (hard ? TUNE.hard : 1), dmgK: (1.15 + T * .09 + T * T * TUNE.dmg) * (hard ? TUNE.hardDmg : 1), last, coins: Math.round((60 + T * 16) * (hard ? 1.6 : 1)), };
 }
 export function modeDef(mode, seed, top) {
   const base = stageDef(Math.min(STAGES - 1, top)); const r = rng(seed);
   if (mode === 'doom') return { ...base, mode, endless: true, name: 'Doomscroll', waves: [], world: 4, hpK: 1, dmgK: 1 };
-  if (mode === 'rush') return { ...base, mode, name: 'Boss Rush', waves: WORLDS.map(w => ({ boss: w.boss, groups: [[w.foes[0], 5]] })), world: 3, hpK: base.hpK * .55, dmgK: base.dmgK * .7, coins: base.coins * 3 };
+  if (mode === 'rush') return { ...base, mode, name: 'Boss Rush', waves: WORLDS.slice(0, Math.max(5, Math.ceil(top / PER_WORLD))).map(w => ({ boss: w.boss, groups: [[w.foes[0], 5]] })), world: 3, hpK: base.hpK * .55, dmgK: base.dmgK * .7, coins: base.coins * 3 };
   if (mode === 'heist') return { ...base, mode, name: 'Coin Heist', timed: 90, endless: true, waves: [], world: 1, hpK: base.hpK * .5, dmgK: base.dmgK * .3 };
+  if (mode === 'tower') { // each floor: a short, dense fight; every tenth floor is a boss. Floors never run out.
+    const f = top, q = rng(f * 7919 + 3), W = WORLDS[f % WORLDS.length], pick = () => W.foes[Math.floor(q() * W.foes.length)], waves = [0, 1, 2].map(k => ({ groups: [[pick(), 7 + k * 2 + Math.min(8, Math.floor(f / 12))], [pick(), 4 + k]], form: ['line', 'vee', 'sides'][Math.floor(q() * 3)] }));
+    if (f % 10 === 9) waves.push({ boss: WORLDS[Math.floor(f / 10) % WORLDS.length].boss, groups: [[W.foes[0], 4]] }); else waves[2].elite = pick();
+    const ks = Object.keys(MUTATORS); return { ...stageDef(0), mode, floor: f, name: `Floor ${f + 1}`, world: f % WORLDS.length, waves, muts: f % 3 === 2 ? [ks[Math.floor(q() * ks.length)]] : [], hpK: 1.2 + f * .42 + f * f * .017, dmgK: 1.2 + f * .13 + f * f * .0022, coins: 90 + f * 28, last: false };
+  }
   const ks = Object.keys(MUTATORS), a = ks.splice(Math.floor(r() * ks.length), 1)[0], b = ks[Math.floor(r() * ks.length)];
   const s = stageDef(Math.max(0, Math.min(STAGES - 1, Math.floor(top * (.7 + r() * .3)))));
-  return { ...s, mode, name: 'Daily Remix', world: Math.floor(r() * 5), muts: [a, b], coins: s.coins * 3 };
+  return { ...s, mode, name: 'Daily Remix', world: Math.floor(r() * WORLDS.length), muts: [a, b], coins: s.coins * 3 };
 }
