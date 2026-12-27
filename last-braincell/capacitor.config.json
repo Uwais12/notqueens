@@ -1,0 +1,7 @@
+{
+  "appId": "com.lastbraincell.game",
+  "appName": "Last Braincell",
+  "webDir": "dist",
+  "backgroundColor": "#5b3fd6",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "allowsLinkPreview": false }
+}

@@ -1,0 +1,8 @@
+<!doctype html><body style="margin:0;background:#8f88c8"><script type="module">
+import * as THREE from 'three';import{PACK,loadPack,Stage3D,studio}from'./src/models.js';
+const q=new URLSearchParams(location.search),R=new THREE.WebGLRenderer({antialias:true});R.setSize(innerWidth,innerHeight);document.body.append(R.domElement);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;
+const s=new THREE.Scene();s.background=new THREE.Color('#'+(q.get('bg')||'9a92d6'));studio(s,R);const l=new THREE.DirectionalLight('#fff1dc',2.4);l.position.set(4,9,6);l.castShadow=true;s.add(l);
+await loadPack();const names=(q.get('m')||'').split(',').filter(Boolean),list=names.length?names:Object.keys(PACK),cols=+q.get('c')||6,rows=Math.ceil(list.length/cols),st=new Stage3D(s);
+const cam=new THREE.OrthographicCamera(-cols,cols,rows,-rows,.1,100);cam.position.set(0,3.4,10);cam.lookAt(0,0,0);
+st.begin();list.forEach((n,i)=>{let b=new THREE.Box3();for(const k in PACK[n]){const p=PACK[n][k];p.geo.computeBoundingBox();b.union(p.geo.boundingBox.clone().translate(p.pivot))}const z=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=1.7/Math.max(z.x,z.y,z.z*.8),a=+(q.get('ry')||.35);
+st.draw(n,{x:(i%cols)*2-cols+1-k*(c.x*Math.cos(a)+c.z*Math.sin(a)),y:rows-1-Math.floor(i/cols)*2-c.y*k,z:0,s:k,ry:a})});st.end();R.render(s,cam);document.title='ok'</script>
