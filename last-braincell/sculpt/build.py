@@ -4,7 +4,7 @@ from multiprocessing import Pool
 import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sdf import build
-from models2 import M
+from models3 import M
 def run(n):
     try: return n,build(M[n]),None
     except Exception as e: return n,None,repr(e)

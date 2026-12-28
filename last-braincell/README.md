@@ -2,7 +2,7 @@
 
 An original 3D wall-defence roguelite for iPhone. Drag to move, shooting is automatic, pick an upgrade each level.
 
-**Content:** 12 heroes with star ranks, 18 enemies, 10 bosses, 10 worlds, 200 stages plus 200 Nightmare stages, 28 run upgrades and 10 fusions, 32 gear pieces in 6 slots and 5 rarities with 4 set bonuses, 8 crumbs (pets), 9 talents, and 5 special modes (Doomscroll, Boss Rush, Coin Heist, Daily Remix, Tower of Tabs).
+**Content:** 18 heroes with levels, star ranks and mastery, 24 enemies, 12 bosses, 10 hand-tuned worlds followed by endless remixed chapters, Nightmare versions of the first 200 stages, 28 run upgrades and 10 fusions, 44 gear pieces in 6 slots and 9 rarities with 4 sets, 12 crumbs (pets), 9 talents, a collection book, 7 special modes (Doomscroll, Boss Rush, Coin Heist, Daily Remix, Tower of Tabs, a rotating Daily Dungeon and a Weekly Big One), weekly events and monthly seasons.
 
 ## Run on an iPhone (needs a Mac with Xcode)
     npm install
@@ -12,6 +12,7 @@ In Xcode choose your Team under Signing & Capabilities, change the bundle id (`c
 ## Work on it
     npm run dev        # play in a browser
     npm test           # a bot plays the campaign and prints the difficulty curve (add `-- --hard` for Nightmare, `--brief` for a summary)
+    npm run test:years # simulates a free player for 3 years at 30 minutes a day
     npm run sculpt     # rebuild all 3D models (pip install numpy scikit-image fast-simplification)
 
 | File | Purpose |

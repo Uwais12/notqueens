@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "node test/sim.mjs",
+    "test:years": "node test/years.mjs 3 30",
     "ios": "vite build && cap sync ios && cap open ios",
     "shots": "node test/shots.mjs"
   },
